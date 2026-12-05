@@ -3,7 +3,7 @@
 const API_PRODUCCION = "https://cards.droni.vip";
 export const API_URL = import.meta.env.DEV
   ? ""
-  : (import.meta.env.VITE_API_URL || API_PRODUCCION).replace(/\/$/, "");
+  : (import.meta.env.VITE_API_URL?.trim() || API_PRODUCCION).replace(/\/$/, "");
 
 export function api(ruta: string, init?: RequestInit) {
   return fetch(`${API_URL}${ruta}`, init);
