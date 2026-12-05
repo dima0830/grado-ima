@@ -1,0 +1,33 @@
+# Despliegue de la API en este servidor, detrás de nginx-proxy + acme-companion (red "nginx-proxy").
+#   cd apps/api && docker compose up -d --build
+# La clave MODERADOR_TOKEN va en apps/api/.env (no se sube a git).
+name: grado-ima-api
+
+services:
+  api:
+    build:
+      # el contexto es la raíz del monorepo (pnpm-workspace, lockfile)
+      context: ../..
+      dockerfile: apps/api/Dockerfile
+    image: grado-ima-api
+    container_name: grado-ima-api
+    restart: unless-stopped
+    environment:
+      CORS_ORIGIN: https://ima.innube.online
+      MODERADOR_TOKEN: ${MODERADOR_TOKEN:?define MODERADOR_TOKEN en apps/api/.env}
+      # nginx-proxy enruta por host y acme-companion pide el certificado Let's Encrypt
+      VIRTUAL_HOST: cards.droni.vip
+      VIRTUAL_PORT: 3000
+      LETSENCRYPT_HOST: cards.droni.vip
+    volumes:
+      # fotos y base de datos SQLite (sobreviven a los redespliegues)
+      - fotos:/data
+    networks:
+      - nginx-proxy
+
+volumes:
+  fotos:
+
+networks:
+  nginx-proxy:
+    external: true
