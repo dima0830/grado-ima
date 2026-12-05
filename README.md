@@ -44,15 +44,19 @@ Las fotos aprobadas son públicas (`GET /api/fotos/aprobadas` y `GET /api/fotos/
 `GET /api/fotos/:id/archivo?tam=mini|grande` sirve versiones reducidas en WebP (480 px y 1920 px), que se generan
 la primera vez que se piden y quedan guardadas en `STORAGE_DIR/variantes/`. Si no se puede generar (p. ej. HEIC), se sirve el original.
 
-### Desplegar la API con Docker
+### Desplegar la API con Docker (servidor con nginx-proxy + acme-companion)
+
+La API queda en `https://cards.droni.vip` (red `nginx-proxy`, certificado Let's Encrypt automático, sin puertos publicados).
+Configuración en `apps/api/docker-compose.yml`:
 
 ```bash
-docker build -f apps/api/Dockerfile -t grado-ima-api .
-docker run -d --name grado-ima-api -p 3000:3000 -v grado-ima-fotos:/data \
-  -e CORS_ORIGIN=https://ima.innube.online -e MODERADOR_TOKEN=una-clave-larga-y-secreta grado-ima-api
+cd apps/api
+echo "MODERADOR_TOKEN=$(openssl rand -hex 24)" > .env   # una sola vez; no se sube a git
+docker compose up -d --build                             # para actualizar: repetir este comando
 ```
 
-Genera una clave fuerte, por ejemplo con `openssl rand -hex 24`. El volumen `/data` guarda las fotos y la base de datos: no se pierden al actualizar el contenedor.
+El volumen `fotos` (`/data`) guarda las fotos y la base de datos: no se pierden al redesplegar.
+El front (GitHub Pages) necesita la variable del repo `API_URL=https://cards.droni.vip`.
 
 ## Personalizar
 
