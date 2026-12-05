@@ -12,3 +12,9 @@ dist-ssr
 # imágenes originales sin optimizar (la web usa las .webp)
 originales/
 .turbo
+
+# fotos y base de datos de la API en local
+apps/api/storage/
+
+# variables de entorno locales
+.env
