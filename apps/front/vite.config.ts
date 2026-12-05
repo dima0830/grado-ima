@@ -11,4 +11,10 @@ export default defineConfig({
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
+  server: {
+    // en desarrollo, /api/* va a la API de apps/api
+    proxy: {
+      "/api": "http://localhost:3000",
+    },
+  },
 });

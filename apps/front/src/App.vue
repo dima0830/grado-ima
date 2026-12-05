@@ -86,6 +86,12 @@
       <span class="cupos-linea" aria-hidden="true" />
     </section>
 
+    <!-- FOTOS DEL EVENTO -->
+    <section id="fotos" class="bloque revelar" aria-labelledby="t-fotos">
+      <h2 id="t-fotos" class="etiqueta">Comparte tus fotos</h2>
+      <SubirFotos />
+    </section>
+
     <!-- MENSAJE Y CIERRE -->
     <section class="cierre revelar">
       <p class="mensaje">{{ datos.mensaje }}</p>
@@ -109,6 +115,7 @@ import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import Emblema from "./components/Emblema.vue";
 import CuentaRegresiva from "./components/CuentaRegresiva.vue";
 import BotonMusica from "./components/BotonMusica.vue";
+import SubirFotos from "./components/SubirFotos.vue";
 import { datos, personal, enlaceCalendario } from "./datos";
 import logo from "./assets/img/logo-ima-bandera.svg";
 import cancion from "./assets/audio/pompa-y-circunstancia.mp3";
@@ -132,6 +139,11 @@ async function abrir() {
   abierta.value = true;
   await nextTick();
   observar();
+  // el QR de la pantalla del evento trae #fotos: se baja directo al formulario
+  if (location.hash === "#fotos") {
+    document.querySelectorAll("#fotos .revelar, #fotos.revelar").forEach((el) => el.classList.add("dentro"));
+    setTimeout(() => document.getElementById("fotos")?.scrollIntoView({ behavior: "smooth", block: "start" }), 700);
+  }
 }
 
 /* Puntitos dorados que suben en la portada (posiciones fijas, sin azar) */
