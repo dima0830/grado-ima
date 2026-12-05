@@ -1,12 +1,15 @@
 # Invitación de Grado · Instituto Moderno Americano 2026
 
-Invitación web (Vue 3 + Vite) publicada en GitHub Pages.
+Monorepo (pnpm + Turborepo):
+
+- `apps/front`: invitación web (Vue 3 + Vite) publicada en GitHub Pages.
+- `apps/api`: API sencilla con Express (`GET /api/health`).
 
 ## Personalizar
 
-- **Fecha, lugar, cupos y mensaje:** `src/datos.ts`
-- **Música:** `src/assets/audio/pompa-y-circunstancia.mp3` (Elgar, *Pompa y Circunstancia n.º 1*, grabación de la U.S. Marine Band, dominio público)
-- **Logo:** `src/assets/img/logo-ima-bandera.svg` (el primer logo de `logo-cv.vectorcraft`)
+- **Fecha, lugar, cupos y mensaje:** `apps/front/src/datos.ts`
+- **Música:** `apps/front/src/assets/audio/pompa-y-circunstancia.mp3` (Elgar, *Pompa y Circunstancia n.º 1*, grabación de la U.S. Marine Band, dominio público)
+- **Logo:** `apps/front/src/assets/img/logo-ima-bandera.svg` (el primer logo de `logo-cv.vectorcraft`)
 
 ## Enlaces personalizados (opcional)
 
@@ -23,8 +26,10 @@ https://ima.innube.online/?laura-camila-pulido-idárraga
 ## Desarrollo
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm run dev   # front en http://localhost:5173, API en http://localhost:3000
 ```
+
+En desarrollo, el front redirige `/api/*` a la API (proxy de Vite).
 
 Cada push a `main` se publica solo en GitHub Pages.

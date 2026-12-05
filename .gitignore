@@ -11,3 +11,4 @@ dist-ssr
 .DS_Store
 # imágenes originales sin optimizar (la web usa las .webp)
 originales/
+.turbo
